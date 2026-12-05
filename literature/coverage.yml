@@ -488,6 +488,6 @@ binary-code:
 binary-nonoverlapping-code:
   status: partial
   reviewed: 2026-12-04
-  sources: [chee-kiah-purkayastha-wang-2012, mathlab-nonoverlapping-2026]
+  sources: [chee-kiah-purkayastha-wang-2012, mathlab-nonoverlapping-2026, mathlab-nonoverlapping-34-2026]
   gaps:
     - "The history of earlier general upper bounds evaluated at these lengths is not yet complete."

@@ -706,5 +706,5 @@ binary-nonoverlapping-code:
   name_template: "Binary non-overlapping code maximum at length {n}"
   description_template: "The maximum number of words in a binary non-overlapping code of length {n}, with every nonempty proper prefix-suffix overlap forbidden, including self-overlaps."
   parameters: [n]
-  parameter_values: [[[30, 33]]]
+  parameter_values: [[[30, 34]]]
   added_by: Govindest

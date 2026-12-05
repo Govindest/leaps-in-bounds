@@ -8547,3 +8547,10 @@ mathlab-nonoverlapping-2026:
   url: "https://zenodo.org/records/24841553"
   notes: "Main theorem and first table. The upper bounds are externally certified by two exact search implementations documented in the archive. Substantive AI contributions are disclosed in the archive. The literature records carry no platform-verification claim."
   added_by: Govindest
+
+mathlab-nonoverlapping-34-2026:
+  string: "MathLab, Exact binary non-overlapping codes of length 34, v1.3.0 (2026)."
+  date: "2026-12-04"
+  url: "https://github.com/Govindest/nonoverlap-30/releases/tag/v1.3.0"
+  notes: "The constructive lower bound and the externally audited exhaustive upper bound agree. The archive supplies the exact receipt partition, verified scorer source and replay instructions. Substantive AI contributions are disclosed. These are literature records."
+  added_by: Govindest
