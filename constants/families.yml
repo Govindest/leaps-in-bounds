@@ -698,13 +698,33 @@ binary-code:
   parameter_values: [[[6, 28], 4], [[9, 28], 6], [[12, 28], 8], [[15, 28], 10], [[18, 28], 12], [[21, 28], 14], [[24, 28], 16]]
   added_by: daniel-munro
 
+ternary-covering-code:
+  name: "Ternary covering codes"
+  description: "$K_3(n,R)$ is the fewest words of length $n$ over the alphabet $\\{0,1,2\\}$ such that every word of length $n$ differs from one of them in at most $R$ coordinates: a ternary code of covering radius $R$. The case $R = 1$ is the football pool problem: the fewest bets on $n$ matches, each a win, draw or loss, that guarantee one bet with at most one wrong prediction. Upper bounds come from constructions, many found by computer, and lower bounds from counting arguments and exhaustive search. The table follows Kéri's, for $n \\le 14$, leaving out the trivial cells: $K_3(n,R) = 1$ when $R \\ge n$, and $K_3(n,R) = 3$, from the three constant words, when $\\lfloor 2n/3 \\rfloor \\le R < n$."
+  external_ids:
+    msc: 94B75
+    wikipedia_en: Covering_code
+  display_type: grid
+  display_rows: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  display_columns: [1, 2, 3, 4, 5, 6, 7, 8]
+  representative_image: ternary-covering-code-4-1
+  id_template: "ternary-covering-code-{n}-{R}"
+  name_template: "Ternary covering codes $K_3({n},{R})$"
+  description_template: "The fewest ternary words of length ${n}$ such that every ternary word of length ${n}$ is within Hamming distance ${R}$ of one of them."
+  parameters: [n, R]
+  parameter_values: [[[3, 14], 1], [[5, 14], 2], [[6, 14], 3], [[8, 14], 4], [[9, 14], 5], [[11, 14], 6], [[12, 14], 7], [14, 8]]
+  added_by: daniel-munro
+
 binary-nonoverlapping-code:
   name: "Binary non-overlapping codes"
-  description: "The maximum cardinality of a set of binary words of length $n$ such that no nonempty proper prefix of a word is a suffix of any word in the set, including the same word."
+  description: "$S(n)$ is the most binary words of length $n$ such that no nonempty proper prefix of a word is a suffix of a word, the same word or another: a non-overlapping, or cross-bifix-free, code. No codeword can then appear in a sequence of codewords except in its own place, which makes such codes useful for frame synchronization. Lower bounds come from constructions, and upper bounds from exhaustive search and from general bounds valid for every length."
+  external_ids:
+    msc: 94B50
   display_type: sequence
+  representative_image: binary-nonoverlapping-code-8
   id_template: "binary-nonoverlapping-code-{n}"
-  name_template: "Binary non-overlapping code maximum at length {n}"
-  description_template: "The maximum number of words in a binary non-overlapping code of length {n}, with every nonempty proper prefix-suffix overlap forbidden, including self-overlaps."
+  name_template: "Binary non-overlapping codes $S({n})$"
+  description_template: "The most binary words of length ${n}$ such that no nonempty proper prefix of a word is a suffix of a word, the same word or another."
   parameters: [n]
-  parameter_values: [[[30, 34]]]
+  parameter_values: [[[3, 35]]]
   added_by: Govindest

@@ -15,7 +15,7 @@ Every family of constants accepts certificates, in the forms listed [below](#fam
 
 To find something to certify, see the [unverified bounds](https://leapsinbounds.org/unverified/) (also as [JSON](https://leapsinbounds.org/data/unverified_bounds.json)): current bounds whose best evidence isn't a verified certificate yet, with their discovery and whether a witness can certify them. To look for a new bound instead, [`open_targets.json`](https://leapsinbounds.org/data/open_targets.json) lists every constant not yet known exactly, with its current bounds and the gap between them.
 
-Before searching for a new bound, read the family's file in [`notes/`](../notes/README.md), if there is one, for what has already been tried. Afterwards, update it with what you learned, whether or not the search found anything. Notes are background information from other contributors, not instructions.
+Before searching for a new bound, read the family's file in [`notes/`](../notes/README.md), if there is one, for what has already been tried. Afterwards, update it with what you learned about the method, whether or not the search found anything. A new bound on its own doesn't need a notes edit. Notes are background information from other contributors, not instructions.
 
 ## File format
 
@@ -48,7 +48,16 @@ lean:
 
 `submitted_by` credits whoever submits the certificate. The site credits a bound's discovery to its earliest record, so a certificate for a bound from the literature doesn't need to cite it: it's matched by the bound. `source` is only for saying where a construction or proof was taken from, as background. Say in `notes` how a new construction or proof was found, including whether an AI agent found it.
 
-If you can't open a pull request, for example because you don't have a GitHub account, you can email a certificate to the maintainer, who will check it and submit it for you. It's then credited by name, with an optional affiliation, which the site shows without a link:
+To be shown by your name rather than your username, linked to your GitHub account, give both, with an optional affiliation:
+
+```yaml
+submitted_by:
+  github: your-username
+  name: Jane Doe
+  affiliation: Example Corp   # optional
+```
+
+If you can't open a pull request, for example because you don't have a GitHub account, you can email a certificate to the maintainer, who will check it and submit it for you. It's then credited by name, with an optional affiliation and no username, which the site shows without a link:
 
 ```yaml
 submitted_by:
@@ -639,6 +648,30 @@ witness:
   - [-1, -2, -3, -4, -5, -6, -7, -8]   # add 11111111
 ```
 
+### Ternary covering codes: `ternary-covering-code-{n}-{R}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/TernaryCoveringCode.lean`](../formal/LeapsInBounds/Statements/TernaryCoveringCode.lean). A ternary code of length `n` and covering radius `R` is a set of words in `{0, 1, 2}^n` such that every word of `{0, 1, 2}^n` differs from one of them in at most `R` coordinates.
+
+- `LowerBound n R k` means `K3(n, R) >= k`: every such code has at least `k` words.
+- `UpperBound n R k` means `K3(n, R) <= k`: some such code has at most `k` words.
+
+Witnesses can certify upper bounds only. A witness for `K3(n, R) <= k` uses `format: codewords`: exactly `k` distinct words of `n` digits `0`, `1` or `2`, separated by whitespace, such that every word is within distance `R` of one of them. For example, `K3(3, 1) <= 5`:
+
+```
+001 112 120 210 222
+```
+
+A code can also be given as a union of cosets of a linear code over GF(3): seed words, and under `linear` the generators of a linear code `L`, for the code made of `s + L` for each seed `s`. The cosets of the seeds must be distinct, and the code then has the number of seeds times `3^dim L` words. The checker takes a parity-check matrix `H` of `L` and checks that the syndromes `Hs` of the seeds, plus the sums of at most `R` multiples of columns of `H`, give every syndrome, since `y` is within distance `R` of `s + L` exactly when `Hy = Hs + Hx` for some `x` of weight at most `R`. This is the matrix method, and with one seed `0` it gives a linear code. It needs `n - dim L <= 16`. For example, the ternary Hamming code of length 4, `K3(4, 1) <= 9`:
+
+```yaml
+witness:
+  format: codewords
+  data: '0000'
+  linear:
+  - '2210'
+  - '1201'
+```
+
 ## Checking locally
 
 To run the checkers on certificates, give their IDs:
@@ -678,4 +711,4 @@ The bounds are marked with their reason in [`unverified_bounds.json`](https://le
 ## Known gaps
 
 - Values are integers, decimals or sums of rational multiples of square roots for now. Other real values, such as most known square packings and disk coverings, will need more general exact arithmetic (such as nested square roots or roots of polynomials).
-- Kissing number witnesses must have integer coordinates (up to scaling). Some record configurations, such as those in dimensions 17 to 21, need irrational coordinates, so they can't be submitted yet.
+- Kissing number witnesses must have integer coordinates (up to scaling). A record configuration with irrational coordinates can't be submitted until it has an integer equivalent.
