@@ -9015,3 +9015,40 @@ hashimoto-2026-snake-coil:
   url: "https://github.com/ramuza0113-sketch/snake-in-the-box-lean4"
   notes: "Not peer reviewed. Lemma 2.4 and Lemma 2.5 prove sum_{r=0}^3 delta(u_r) >= n + 3 for any 3-leaf star in Y and show across all 34 canonical 7-edge transition patterns that N_1(sigma) cap Y contains a 3-leaf star K_{1,3} for every snake (L >= 7) and coil (V > 10) in Q_n (n >= 6), lowering the heavy-neighbor threshold to M* = floor((3n - 3)/4). Lemma 2.7, Theorem 2.8 and Lemma 2.9 sharpen the Y_{n-1} F_1-incidence coefficient to 2*ceil(n/2), establish explicit linear endpoint-defect bounds for open snakes (n >= 9), and introduce a (p, t) family of empty-square (F_5) cuts (8*F_5 >= n*y_0 - y_{n-1}). Theorem 3.2 and Theorem 3.3 give explicit closed-form rational upper bounds for all n >= 11 for both coils and open snakes (proving s(n) <= 2^{n-1}(1 - 69/(160*n) + O(n^{-2}))). Section 4 and Table 2 couple the complement-shell variables to the 3-point binary Terwilliger SDP hierarchy via exact quadratic and cubic bridges and local subcube cuts, certifying c(9) <= 246, c(10) <= 494, c(11) <= 990, c(12) <= 1984, c(13) <= 3978 and s(9) <= 248, s(10) <= 495, s(11) <= 991, s(12) <= 1986, s(13) <= 3980. Accompanied by 376 pure-kernel Lean 4 declarations (0 sorry, 0 native_decide) and a standalone zero-float Python standard-library Bareiss LDL^T verifier archived at doi:10.5281/zenodo.24916094. Developed with Google DeepMind Antigravity under the author's direction."
   added_by: ramuza0113-sketch
+
+levenshtein-1970:
+  string: "V. I. Levenshtein, Maximum number of words in codes without overlaps, Problemy Peredachi Informatsii 6:4 (1970) 88–90 (in Russian); Problems of Information Transmission 6:4 (1970) 355–357."
+  date: "1970"
+  url: "https://www.mathnet.ru/eng/ppi1773"
+  notes: "Lower bounds: the codes W_k(n) defined on p. 88 (words that start with a nonzero letter and end in 0^k, with 0^k in no proper prefix), whose sizes, maximized over k, are the Eq. (5) column of Chee et al.'s Table I (their construction is W_k(n) reversed). Upper bounds: eq. (4) on p. 89, L_r(n) <= (1 - 1/n)^(n-1) r^n / n, proved on p. 90 for every n, with r = 2."
+  added_by: daniel-munro
+
+bilotta-pergola-pinzani-2011:
+  string: "S. Bilotta, E. Pergola and R. Pinzani, A new approach to cross-bifix-free sets, IEEE Transactions on Information Theory 58 (2012) 4058–4063, arXiv:1112.3168."
+  date: "2011-12-14"
+  url: "https://arxiv.org/abs/1112.3168"
+  doi: "https://doi.org/10.1109/TIT.2012.2189479"
+  notes: "End of Section 3: the code CBFS_2(n) has 1, 1, 2, 3, 5, 8, 14, 23, 42, 72, 132, 227, 429 words for n = 3 to 15. Only S(9) >= 14 improves on Levenshtein's codes."
+  added_by: daniel-munro
+
+chee-kiah-purkayastha-wang-2012:
+  string: "Y. M. Chee, H. M. Kiah, P. Purkayastha and C. Wang, Cross-bifix-free codes within a constant factor of optimality, arXiv:1209.0236v1 (2012)."
+  date: "2012-09-03"
+  url: "https://arxiv.org/abs/1209.0236v1"
+  notes: "Section III.A and Table I: the largest codes, found by maximum clique search, for n <= 14, the bold entries of Table I, including S(9) = 14 from Bilotta et al. Table I's Eq. (5) column, for n <= 30, gives the sizes of Levenshtein's codes."
+  added_by: daniel-munro
+
+chee-kiah-purkayastha-wang-2013:
+  string: "Y. M. Chee, H. M. Kiah, P. Purkayastha and C. Wang, Cross-bifix-free codes within a constant factor of optimality, IEEE Transactions on Information Theory 59 (2013) 4668–4674, arXiv:1209.0236v2."
+  date: "2013-03-11"
+  url: "https://arxiv.org/abs/1209.0236v2"
+  notes: "Revised version: Section III.A and the bold entries of Table I extend the maximum clique search to n = 15 and 16."
+  added_by: daniel-munro
+
+stanovnik-moskon-mraz-2023:
+  string: "L. Stanovnik, M. Moškon and M. Mraz, In search of maximum non-overlapping codes, Designs, Codes and Cryptography 92 (2024) 1299–1326, arXiv:2307.12593."
+  date: "2023-07-24"
+  url: "https://arxiv.org/abs/2307.12593"
+  doi: "https://doi.org/10.1007/s10623-023-01344-z"
+  notes: "Exact values of S(2, n) from optimal solutions of the integer program SQN: Table 1 (n <= 16) and Table 2 (17 <= n <= 29; n = 30 only >= 7555935). Proposition 10 builds the codes from the solutions, which are in results/optimal_solutions.pdf at github.com/magdevska/nono-codes."
+  added_by: daniel-munro

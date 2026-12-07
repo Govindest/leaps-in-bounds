@@ -672,6 +672,21 @@ witness:
   - '1201'
 ```
 
+### Binary non-overlapping codes: `binary-nonoverlapping-code-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/NonOverlappingCode.lean`](../formal/LeapsInBounds/Statements/NonOverlappingCode.lean). A binary non-overlapping (or cross-bifix-free) code of length `n` is a set of words in `{0, 1}^n` such that no nonempty proper prefix of a word is a suffix of a word, the same word or another.
+
+- `LowerBound n k` means `S(n) >= k`: some binary non-overlapping code of length `n` has at least `k` words.
+- `UpperBound n k` means `S(n) <= k`: every such code has at most `k` words.
+
+Witnesses can certify lower bounds only. A witness for `S(n) >= k` uses `format: codewords`: exactly `k` distinct words of `n` digits `0` or `1`, separated by whitespace, such that no nonempty proper prefix of a word is a suffix of a word. For example, `S(6) >= 3`:
+
+```
+001011 001101 001111
+```
+
+The witness is read as a stream, so a [generator](#generators) can print codes of any size, one word per line. For each length `l` from 1 to `n - 1`, the checker sorts the prefixes of length `l` and looks up every suffix of length `l` among them, which takes about 10 seconds for the 7.5 million words of a code of length 30.
+
 ## Checking locally
 
 To run the checkers on certificates, give their IDs:
